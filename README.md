@@ -59,7 +59,7 @@ Validation errors return `400` with a message for each field.
 - **No login.** The brief doesn't ask for one. Each browser generates a random id and only sees its own tasks, so people trying the live site don't edit each other's lists. This is separation, not real authentication.
 - **Dates are stored as text** (`YYYY-MM-DD`, `HH:mm`). A task at 9:00 on the 14th stays there whatever the server's timezone.
 - **`weekStart` is saved on each task**, so weekly counts are one indexed query.
-- **Differences from the Figma:** the calendar strip runs Monday to Sunday as the brief requires, and priority and the week cards were added because the brief needs them.
+- **Differences from the Figma:** the calendar strip runs Monday to Sunday as the brief requires. Priority, task times and the week cards were added because the brief needs them.
 
 ## Deploy to Netlify
 
@@ -67,3 +67,7 @@ Validation errors return `400` with a message for each field.
 2. Add `MONGODB_URI` under environment variables.
 3. In MongoDB Atlas, allow access from anywhere (`0.0.0.0/0`), because Netlify Functions have no fixed IP address.
 4. Deploy, then check `/api/health` returns `{"ok":true}`.
+
+## AI assistance
+
+I used Claude as an AI assistant while building this project. I reviewed the code, fixed issues and made the final decisions.
