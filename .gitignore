@@ -1,0 +1,8 @@
+node_modules/
+client/dist/
+.env
+.netlify/
+*.log
+.DS_Store
+# private prep notes
+/notes/
