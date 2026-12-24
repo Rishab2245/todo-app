@@ -18,7 +18,7 @@ function StatCard({ icon, label, count, caption, className }) {
 
 export default function WeekSummary({ week, loading }) {
   const label = weekLabel(week.weekStart)
-  const caption = label ?? formatWeekRange(week.weekStart)
+  const caption = label?.replace('week', 'Week') ?? formatWeekRange(week.weekStart)
   const total = week.open + week.completed
   const percent = total ? Math.round((week.completed / total) * 100) : 0
   const show = (n) => (loading ? '–' : String(n).padStart(2, '0'))

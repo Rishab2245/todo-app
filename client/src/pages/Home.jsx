@@ -73,11 +73,11 @@ export default function Home() {
           <WeekSummary week={summary} loading={!weeksQuery.data} />
 
           <section className="mt-7.5">
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg leading-6.75 font-semibold">
                 {isToday ? 'Tasks Today' : `Tasks ${formatDate(selectedDay, { weekday: 'short', day: 'numeric', month: 'short' })}`}
               </h2>
-              <button onClick={viewAll} className="-my-2 py-2 text-sm font-medium text-brand">
+              <button onClick={viewAll} className="-my-2 pt-2.5 pb-1.5 text-sm font-medium text-brand">
                 View All
               </button>
             </div>

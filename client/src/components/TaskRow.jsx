@@ -58,14 +58,14 @@ export default function TaskRow({ task, showDate = false }) {
   const failed = toggle.error || remove.error
 
   return (
-    <li className="relative overflow-hidden">
+    <li className="relative overflow-hidden pb-2.5">
       <button
         onClick={() => remove.mutate(task.id)}
         disabled={remove.isPending}
         inert={!open}
         aria-label={`Delete ${task.title}`}
         style={{ width: ACTION_WIDTH }}
-        className={`absolute inset-y-0 right-0 bg-danger text-sm font-medium text-white -outline-offset-4 focus-visible:outline-white ${offset ? '' : 'invisible'}`}
+        className={`absolute top-0 right-0 bottom-2.5 bg-danger text-sm font-medium text-white -outline-offset-4 focus-visible:outline-white ${offset ? '' : 'invisible'}`}
       >
         {remove.isPending ? 'Deleting' : 'Delete'}
       </button>
@@ -91,10 +91,10 @@ export default function TaskRow({ task, showDate = false }) {
           </span>
         </button>
 
-        <div className="flex min-w-0 flex-1 items-start border-b border-line">
-          <button onClick={() => viewTask(task)} className="min-w-0 flex-1 py-3 text-left -outline-offset-2">
-            <span className={`block truncate text-sm leading-5 font-medium ${done ? 'line-through' : ''}`}>{task.title}</span>
-            <span className="mt-0.5 block truncate text-[11px] leading-4 text-muted">
+        <div className="flex min-h-13.5 min-w-0 flex-1 items-start border-b border-line">
+          <button onClick={() => viewTask(task)} className="min-w-0 flex-1 pt-3 pb-0.75 text-left -outline-offset-2">
+            <span className={`block truncate text-sm leading-5.25 font-medium ${done ? 'line-through decoration-1' : ''}`}>{task.title}</span>
+            <span className="block truncate text-[11px] leading-4 text-muted">
               {showDate && `${formatDate(task.date, { weekday: 'short', day: 'numeric', month: 'short' })}, `}
               {formatTimeRange(task)}
               {task.priority && (
@@ -111,14 +111,14 @@ export default function TaskRow({ task, showDate = false }) {
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-label={`Show delete for ${task.title}`}
-            className="py-2.5 pr-1.5 pl-2 text-faint -outline-offset-2 transition-colors hover:text-danger"
+            className="py-1.75 pr-1.5 pl-2 text-faint -outline-offset-2 transition-colors hover:text-danger"
           >
             <TrashIcon />
           </button>
           <button
             onClick={() => editTask(task)}
             aria-label={`Edit ${task.title}`}
-            className="py-2.5 pl-1.5 text-faint -outline-offset-2 transition-colors hover:text-brand"
+            className="py-1.75 pl-1.5 text-faint -outline-offset-2 transition-colors hover:text-brand"
           >
             <EditIcon />
           </button>

@@ -16,11 +16,11 @@ export default function WeekStrip({ selected, onSelect }) {
   return (
     <nav
       aria-label="Days"
-      className="-mx-4 flex items-start justify-between"
+      className="-mx-1.5 flex items-start justify-between pointer-fine:-mx-4"
       onTouchStart={(event) => (touchStart.current = event.touches[0].clientX)}
       onTouchEnd={onTouchEnd}
     >
-      <button onClick={() => move(-1)} aria-label="Previous week" className="px-1 py-4 text-muted hover:text-brand">
+      <button onClick={() => move(-1)} aria-label="Previous week" className="hidden px-1 py-4 pointer-fine:block text-muted hover:text-brand">
         <ChevronIcon className="rotate-90" />
       </button>
       {daysOfWeek(weekStartOf(selected)).map((day) => {
@@ -32,7 +32,7 @@ export default function WeekStrip({ selected, onSelect }) {
             onClick={() => onSelect(day)}
             aria-current={active ? 'date' : undefined}
             aria-label={formatDate(day, { weekday: 'long', day: 'numeric', month: 'long' })}
-            className={`relative h-15.75 w-10 pb-3 text-center leading-5.5 transition-colors ${active ? 'bg-brand text-white' : isToday ? 'text-brand' : 'text-faint hover:text-brand'}`}
+            className={`relative flex h-15.75 w-9.75 flex-col items-center pt-1 text-center leading-5.5 transition-colors ${active ? 'bg-brand text-white' : isToday ? 'text-brand' : 'text-faint hover:text-brand'}`}
           >
             <span className="block text-[10px]">{formatDate(day, { weekday: 'short' })}</span>
             <span className="block text-sm font-medium">{formatDate(day, { day: '2-digit' })}</span>
@@ -40,7 +40,7 @@ export default function WeekStrip({ selected, onSelect }) {
           </button>
         )
       })}
-      <button onClick={() => move(1)} aria-label="Next week" className="px-1 py-4 text-muted hover:text-brand">
+      <button onClick={() => move(1)} aria-label="Next week" className="hidden px-1 py-4 pointer-fine:block text-muted hover:text-brand">
         <ChevronIcon className="-rotate-90" />
       </button>
     </nav>

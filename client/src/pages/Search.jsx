@@ -34,7 +34,7 @@ export default function Search() {
   }, [text, query, setParams])
 
   return (
-    <main className="mx-auto min-h-dvh max-w-md px-6 pt-7.75 pb-12 lg:max-w-2xl">
+    <main className="mx-auto min-h-dvh bg-white max-w-md px-6 pt-7.75 pb-12 lg:max-w-2xl">
       <h1 className="sr-only">Search tasks</h1>
       <Link to="/" aria-label="Back to home" className="-m-2.5 inline-block p-2.5 text-black">
         <BackIcon />
@@ -53,7 +53,7 @@ export default function Search() {
         />
         <SearchIcon />
       </label>
-      <div className="mt-8">
+      <div className="mt-8.25">
         <Results query={query} search={search} />
       </div>
     </main>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatLongDate, formatTime, PRIORITY_LABELS, today } from '../lib/format.js'
 import { useSaveTask } from '../lib/queries.js'
-import { CalendarIcon, ClockIcon } from './Icons.jsx'
+import { CalendarIcon, ChevronIcon, ClockIcon } from './Icons.jsx'
 import Sheet from './Sheet.jsx'
 
 const BOX = 'w-full border bg-white px-2.5 text-sm outline-none focus:border-brand'
@@ -100,7 +100,7 @@ export default function TaskForm({ task, date, onSaved, onClose }) {
     <Sheet title={task ? 'Edit Task' : 'Add New Task'} onClose={onClose}>
       <form ref={formRef} onSubmit={submit} noValidate className="mt-8 space-y-6">
         <div>
-          <label htmlFor="title" className="text-xs font-medium text-[#717171]">
+          <label htmlFor="title" className="block text-xs leading-4.5 font-medium text-[#717171]">
             Task title
           </label>
           <input
@@ -119,7 +119,7 @@ export default function TaskForm({ task, date, onSaved, onClose }) {
         </div>
 
         <fieldset>
-          <legend className="text-xs font-medium text-[#717171]">Set Time</legend>
+          <legend className="text-xs leading-4.5 font-medium text-[#717171]">Set Time</legend>
           <div className="mt-2 grid grid-cols-2 gap-7.5">
             <PickerField
               type="time"
@@ -143,53 +143,57 @@ export default function TaskForm({ task, date, onSaved, onClose }) {
           </div>
         </fieldset>
 
-        <fieldset>
-          <legend className="mb-2 text-xs font-medium text-[#717171]">Set Date</legend>
-          <PickerField
-            type="date"
-            label="Date"
-            required
-            iconRight
-            icon={<CalendarIcon />}
-            value={form.date}
-            text={form.date ? formatLongDate(form.date) : 'Pick a date'}
-            onChange={(value) => set('date', value)}
-            error={errors.date}
-          />
-        </fieldset>
-
-        <fieldset>
-          <legend className="mb-2 text-xs font-medium text-[#717171]">Priority (optional)</legend>
-          <div className="grid grid-cols-3 gap-3">
-            {Object.entries(PRIORITY_LABELS).map(([value, label]) => {
-              const selected = form.priority === value
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => set('priority', selected ? null : value)}
-                  className={`h-10 border text-sm transition-colors ${selected ? 'border-brand bg-done font-medium text-brand-dark' : 'border-line bg-white hover:border-brand'}`}
-                >
-                  {label}
-                </button>
-              )
-            })}
+        <div className="grid grid-cols-[1fr_7.25rem] gap-3">
+          <fieldset className="min-w-0">
+            <legend className="text-xs leading-4.5 font-medium text-[#717171]">Set Date</legend>
+            <div className="mt-2">
+              <PickerField
+                type="date"
+                label="Date"
+                required
+                iconRight
+                icon={<CalendarIcon />}
+                value={form.date}
+                text={form.date ? formatLongDate(form.date) : 'Pick a date'}
+                onChange={(value) => set('date', value)}
+                error={errors.date}
+              />
+            </div>
+          </fieldset>
+          <div>
+            <label htmlFor="priority" className="block text-xs leading-4.5 font-medium text-[#717171]">
+              Priority
+            </label>
+            <div className="relative mt-2">
+              <select
+                id="priority"
+                value={form.priority ?? ''}
+                onChange={(event) => set('priority', event.target.value || null)}
+                className={`h-10 appearance-none ${BOX} ${border()}`}
+              >
+                <option value="">None</option>
+                {Object.entries(PRIORITY_LABELS).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+              <ChevronIcon className="pointer-events-none absolute top-2.5 right-2" />
+            </div>
           </div>
-        </fieldset>
+        </div>
 
         <div>
-          <label htmlFor="description" className="text-xs font-medium text-[#717171]">
+          <label htmlFor="description" className="block text-xs leading-4.5 font-medium text-[#717171]">
             Description
           </label>
           <textarea
             id="description"
-            rows={3}
             maxLength={1000}
             placeholder="Add Description"
             value={form.description}
             onChange={(event) => set('description', event.target.value)}
-            className={`mt-2 block resize-none py-2.5 placeholder:text-muted ${BOX} ${border()}`}
+            className={`mt-2 block h-25 resize-none py-2.5 placeholder:text-ink ${BOX} ${border()}`}
           />
         </div>
 
@@ -200,7 +204,7 @@ export default function TaskForm({ task, date, onSaved, onClose }) {
         )}
         <button
           disabled={save.isPending}
-          className="h-12 w-full bg-brand font-medium text-white transition-colors hover:bg-brand-dark disabled:opacity-60"
+          className="mt-0.5 h-12 w-full bg-brand font-medium text-white transition-colors hover:bg-brand-dark disabled:opacity-60"
         >
           {save.isPending ? 'Saving' : task ? 'Save changes' : 'Create task'}
         </button>
