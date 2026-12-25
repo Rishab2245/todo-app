@@ -2,6 +2,8 @@
 
 A mobile-first task planner built with the MERN stack. Tasks are grouped into Monday to Sunday weeks, with open and completed counts for each week.
 
+**Live app:** https://rishab-weekly-todo.netlify.app
+
 ## Features
 
 - Create, view, edit and delete tasks: title, date and start time are required; description, end time and priority are optional
